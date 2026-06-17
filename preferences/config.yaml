@@ -1,0 +1,35 @@
+# Whatsmeow Integration — Configuração Padrão
+# Copie para .whatsmeow.yaml na raiz do seu projeto.
+
+database:
+  driver: "postgres"              # postgres | sqlite3
+  uri: "postgres://user:pass@localhost:5432/whatsmeow?sslmode=disable"
+
+logging:
+  level: "DEBUG"                  # DEBUG | INFO | WARN | ERROR
+  database_tag: "Database"
+  client_tag: "Client"
+
+event_dispatcher:
+  channel_buffer_size: 1000       # Tamanho do buffer do channel de eventos
+  discard_when_full: true         # Descartar eventos se buffer estiver cheio
+
+media:
+  allowed_types:
+    - image/jpeg
+    - image/png
+    - image/webp
+    - video/mp4
+    - audio/ogg
+    - application/pdf
+  max_file_size_mb: 64
+
+reconnect:
+  enabled: true
+  max_retries: 5
+  retry_delay_seconds: 10
+
+pairing:
+  client_type: "e"                # "1"=Chrome, "2"=Edge, "3"=Firefox, "6"=Safari,
+                                  # "7"=Electron, "c"=macOS, "e"=Android
+  client_display_name: "Chrome (Linux)"  # Formato obrigatório: "Browser (OS)"
